@@ -23,7 +23,7 @@ export function GalleryTileContent({ item, index, large = false }: { item: Galle
   }
   return (
     <div className="relative flex size-full flex-col items-center justify-center gap-2 p-3 text-center" style={{ background: item.bg }}>
-      <span aria-hidden="true" className="absolute inset-2.5 rounded-[16px] border-2 border-dashed border-white/80" />
+      <span aria-hidden="true" className="absolute inset-[9%] rounded-[40%] border-2 border-dashed border-white/80" />
       <Illo name={item.icon} className={large ? "w-[min(40vw,220px)]" : "w-[38%] max-w-[110px]"} />
       <span className={`relative font-extrabold leading-tight text-ink/80 ${large ? "text-xl" : "text-[0.85rem]"}`}>{t.gallery.placeholder}</span>
       {large && <span className="relative max-w-xs text-sm font-semibold text-ink-soft">{t.gallery.placeholderHint}</span>}

@@ -9,9 +9,6 @@ const OUT = new URL("../public/illustrations/", import.meta.url);
 
 /** [localName, path inside the Fluent repo] */
 const LIST = [
-  ["boy", "Boy/Medium-Light/3D/boy_3d_medium-light.png"],
-  ["girl", "Girl/Medium-Light/3D/girl_3d_medium-light.png"],
-  ["child", "Child/Medium-Light/3D/child_3d_medium-light.png"],
   ["balloon", "Balloon/3D/balloon_3d.png"],
   ["airplane", "Airplane/3D/airplane_3d.png"],
   ["small-airplane", "Small airplane/3D/small_airplane_3d.png"],

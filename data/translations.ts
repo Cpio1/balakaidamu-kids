@@ -144,6 +144,8 @@ const kk = {
   },
   common: {
     opensNewTab: "жаңа бетте ашылады",
+    soundOn: "Дыбысты қосу",
+    soundOff: "Дыбысты өшіру",
   },
 };
 
@@ -290,6 +292,8 @@ const ru: Dict = {
   },
   common: {
     opensNewTab: "откроется в новой вкладке",
+    soundOn: "Включить звук",
+    soundOff: "Выключить звук",
   },
 };
 

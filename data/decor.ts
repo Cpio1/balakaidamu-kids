@@ -9,7 +9,10 @@ export const directionIcons = [
 
 /** Декоративные темы карточек групп: воздушный шар, самолётик, кораблик. */
 export const groupThemes = [
-  { icon: "balloon-svg", bg: "linear-gradient(160deg,#fff7df,#ffe7ad)", accent: "#FFB347", chip: "#FFF3D8" },
-  { icon: "airplane", bg: "linear-gradient(160deg,#eef8ff,#cdeafc)", accent: "#54B9F2", chip: "#E5F5FF" },
-  { icon: "sailboat", bg: "linear-gradient(160deg,#effaf3,#c9ecd7)", accent: "#3fb36f", chip: "#E3F5EA" },
-];
+  // форма: купол (как воздушный шар)
+  { icon: "balloon-svg", bg: "linear-gradient(160deg,#fff7df,#ffe7ad)", accent: "#e0861c", chip: "#FFF3D8", layer: "#FFD56A", shape: "dome" },
+  // форма: посадочный талон с вырезами
+  { icon: "airplane", bg: "linear-gradient(160deg,#eef8ff,#cdeafc)", accent: "#1f86c2", chip: "#E5F5FF", layer: "#9fd3f5", shape: "ticket" },
+  // форма: волнистые края (как море)
+  { icon: "sailboat", bg: "linear-gradient(160deg,#effaf3,#c9ecd7)", accent: "#2e9b62", chip: "#E3F5EA", layer: "#a9dc9a", shape: "wavy" },
+] as const;

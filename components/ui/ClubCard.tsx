@@ -3,6 +3,7 @@
 import { useLang } from "@/lib/i18n";
 import { Illo } from "@/components/decor/Illo";
 import { Sparkle } from "@/components/decor/Shapes";
+import { Blob, KidFigure } from "@/components/decor/Organic";
 
 type Kind = "dance" | "speech";
 
@@ -11,10 +12,10 @@ export function ClubArt({ kind, compact = false }: { kind: Kind; compact?: boole
   if (kind === "dance") {
     return (
       <div aria-hidden="true" className="relative size-full">
-        <div className="absolute inset-[6%] rounded-full bg-white/45" />
-        <Illo name="girl" className="anim-bob absolute left-[8%] top-[22%] w-[40%]" style={{ ["--rot" as string]: "-8deg", ["--dur" as string]: "2.6s" }} />
-        <Illo name="boy" className="anim-bob absolute right-[6%] top-[30%] w-[38%]" style={{ ["--rot" as string]: "8deg", ["--dur" as string]: "2.6s", ["--delay" as string]: "-1.3s" }} />
-        <Illo name="ballet-shoes" className="absolute bottom-[2%] left-[30%] w-[38%] -rotate-6" />
+        <Blob variant={1} fill="#ffffff" opacity={0.5} className="absolute inset-[4%]" />
+        <KidFigure variant="girl" pose="dance" className="anim-bob absolute bottom-[10%] left-[12%] h-[62%]" style={{ ["--rot" as string]: "-6deg", ["--dur" as string]: "2.6s" }} />
+        <KidFigure variant="boy" pose="dance" className="anim-bob absolute bottom-[8%] right-[12%] h-[64%]" style={{ ["--rot" as string]: "6deg", ["--dur" as string]: "2.6s", ["--delay" as string]: "-1.3s" }} />
+        <Illo name="ballet-shoes" className="absolute bottom-[0%] left-[38%] w-[26%] -rotate-6" />
         <Illo name="notes" className="anim-fly absolute left-[2%] top-[0%] w-[30%]" />
         <Illo name="note" className="anim-fly absolute right-[8%] top-[2%] w-[20%]" style={{ ["--delay" as string]: "-2s" }} />
         {!compact && <Sparkle className="anim-twinkle absolute right-[38%] top-[14%] w-[9%]" color="#fff" />}
@@ -25,7 +26,7 @@ export function ClubArt({ kind, compact = false }: { kind: Kind; compact?: boole
   }
   return (
     <div aria-hidden="true" className="relative size-full">
-      <div className="absolute inset-[6%] rounded-full bg-white/45" />
+      <Blob variant={2} fill="#ffffff" opacity={0.5} className="absolute inset-[4%]" />
       <Illo name="books" className="absolute bottom-[4%] left-[8%] w-[44%]" />
       <Illo name="parrot" className="anim-bob absolute bottom-[26%] left-[16%] w-[32%]" style={{ ["--rot" as string]: "-4deg" }} />
       <Illo name="owl" className="anim-bob absolute bottom-[6%] right-[8%] w-[36%]" style={{ ["--delay" as string]: "-2s" }} />

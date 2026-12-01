@@ -2,6 +2,11 @@ export type GalleryItem =
   | { kind: "photo"; src: string; caption?: { kk: string; ru: string } }
   | { kind: "placeholder"; icon: string; bg: string };
 
+import type { FrameShape } from "./ShapeFrame";
+
+/** Чередующиеся формы рамок для фотографий галереи. */
+export const tileShapes: FrameShape[] = ["cloud", "blob1", "wavy", "oval", "drop", "scallop", "blob2", "arch"];
+
 export const placeholderStyles = [
   { icon: "camera", bg: "linear-gradient(150deg,#e5f5ff,#bfe3fa)" },
   { icon: "picture", bg: "linear-gradient(150deg,#fff3d8,#ffe0a3)" },

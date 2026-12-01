@@ -12,12 +12,10 @@ export function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="relative overflow-hidden bg-[#2f6e4c] text-white" style={{ paddingBottom: "max(1.25rem, env(safe-area-inset-bottom))" }}>
-      <div className="bg-[#d6f0e0]">
-        <Bunting className="mx-auto block h-9 w-[min(560px,90vw)]" count={12} />
-      </div>
-      <div className="container-x grid gap-6 pt-7 lg:grid-cols-[1.2fr_2fr_auto] lg:items-start lg:gap-10">
+      <Bunting className="mx-auto block h-9 w-[min(560px,90vw)]" count={12} />
+      <div className="container-x grid gap-6 pt-5 lg:grid-cols-[1.2fr_2fr_auto] lg:items-start lg:gap-10">
         <div className="flex flex-col gap-3">
-          <div className="w-fit rounded-2xl bg-white px-2 py-1.5">
+          <div className="w-fit bg-white px-3 py-1.5" style={{ borderRadius: "28px 14px 28px 14px" }}>
             <Logo />
           </div>
           <p className="max-w-xs text-[0.92rem] font-semibold text-white/85">{t.officialName}</p>

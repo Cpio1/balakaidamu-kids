@@ -6,7 +6,10 @@ import { ClubArt, useClub } from "@/components/ui/ClubCard";
 function Card({ kind }: { kind: "dance" | "speech" }) {
   const c = useClub(kind);
   return (
-    <article className="relative flex gap-3 overflow-hidden rounded-[28px] p-3 shadow-[var(--shadow-soft)]" style={{ background: c.bg }}>
+    <article
+      className="relative flex gap-3 overflow-hidden p-3 shadow-[var(--shadow-soft)]"
+      style={{ background: c.bg, borderRadius: kind === "dance" ? "52px 22px 40px 22px" : "22px 52px 22px 40px" }}
+    >
       <div className="aspect-square w-[clamp(84px,26vw,120px)] shrink-0 self-center">
         <ClubArt kind={kind} compact />
       </div>
@@ -27,7 +30,7 @@ function Card({ kind }: { kind: "dance" | "speech" }) {
 
 export function ClubsMobile({ heading }: { heading: ReactNode }) {
   return (
-    <div className="container-x relative z-10 flex flex-col items-center py-[clamp(1.25rem,4svh,2.5rem)] short:py-2.5 lg:hidden">
+    <div className="container-x relative z-10 flex flex-col items-center py-[clamp(1rem,3.5svh,2.25rem)] short:py-2.5 lg:hidden">
       {heading}
       <div className="mt-[clamp(0.75rem,2.4svh,1.25rem)] grid w-full max-w-[520px] gap-3">
         <div className="reveal">

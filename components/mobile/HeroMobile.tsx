@@ -2,32 +2,36 @@
 
 import { MessageCircle } from "lucide-react";
 import { useLang } from "@/lib/i18n";
-import { asset, illo } from "@/lib/asset";
+import { asset } from "@/lib/asset";
 import { Illo } from "@/components/decor/Illo";
-import { Cloud, HotAirBalloon, Sparkle } from "@/components/decor/Shapes";
+import { Cloud, HotAirBalloon } from "@/components/decor/Shapes";
+import { Blob, DotRing, Flower, KidFigure, Star5 } from "@/components/decor/Organic";
+import { ShapeFrame } from "@/components/ui/ShapeFrame";
 import { HeroFacts } from "@/components/sections/HeroFacts";
 
 export function HeroMobile({ photo }: { photo: string | null }) {
   const { t } = useLang();
   return (
-    <div className="container-x relative z-10 flex flex-col items-center pb-[calc(clamp(3.2rem,9svh,5rem)+var(--safe-b))] pt-2 text-center lg:hidden">
+    <div className="container-x relative z-10 flex flex-col items-center pb-[calc(clamp(1.6rem,5svh,3rem)+var(--safe-b))] pt-2 text-center lg:hidden">
       {/* Сцена */}
       <div className="relative h-[clamp(140px,25svh,250px)] short:h-[19svh] w-full max-w-[420px]">
-        <Cloud className="anim-drift absolute left-[2%] top-[46%] w-[26%]" style={{ ["--drift" as string]: "14px" }} />
-        <Cloud className="anim-drift absolute right-[4%] top-[8%] w-[22%] opacity-90" style={{ ["--drift" as string]: "-12px", ["--dur" as string]: "26s" }} />
+        <Blob variant={1} fill="#FFE9B0" shadow="#FFD56A55" className="absolute left-1/2 top-[2%] h-[96%] -translate-x-1/2" />
+        <DotRing className="anim-spin-slow absolute left-1/2 top-0 h-full -translate-x-1/2" />
+        <Cloud paper className="anim-drift absolute left-[0%] top-[44%] w-[24%]" style={{ ["--drift" as string]: "12px" }} />
+        <Cloud paper className="anim-drift absolute right-[2%] top-[6%] w-[20%]" style={{ ["--drift" as string]: "-10px", ["--dur" as string]: "26s" }} />
         {photo ? (
           <>
-            <div className="absolute inset-y-0 left-1/2 aspect-[4/5] -translate-x-[42%] overflow-hidden rounded-t-full rounded-b-[28px] border-4 border-white shadow-[var(--shadow-soft)]">
+            <ShapeFrame shape="cloud" border={4} className="absolute inset-y-0 left-1/2 aspect-[5/4] -translate-x-[40%]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={asset(photo)} alt={t.hero.photoAlt} className="size-full object-cover" fetchPriority="high" />
-            </div>
+            </ShapeFrame>
             <div className="anim-bob absolute left-[4%] top-[2%] h-[62%]">
-              <HotAirBalloon className="h-full w-auto" passengers={[illo("boy"), illo("girl")]} label={t.hero.sceneAlt} />
+              <HotAirBalloon className="h-full w-auto" passengers label={t.hero.sceneAlt} />
             </div>
           </>
         ) : (
           <div className="anim-bob absolute left-1/2 top-0 h-full -translate-x-1/2" style={{ ["--dur" as string]: "7s" }}>
-            <HotAirBalloon className="h-full w-auto" passengers={[illo("boy"), illo("girl")]} label={t.hero.sceneAlt} />
+            <HotAirBalloon className="h-full w-auto" passengers label={t.hero.sceneAlt} />
           </div>
         )}
         {!photo && (
@@ -36,8 +40,9 @@ export function HeroMobile({ photo }: { photo: string | null }) {
           </div>
         )}
         <Illo name="airplane" className="anim-fly absolute bottom-[10%] right-[4%] w-[17%]" style={{ ["--rot" as string]: "-8deg" }} eager />
-        <Sparkle className="anim-twinkle absolute right-[30%] top-[6%] w-3" />
-        <Sparkle className="anim-twinkle absolute bottom-[18%] left-[26%] w-2.5" color="#fff" style={{ ["--delay" as string]: "-1s" }} />
+        <KidFigure variant="girl" pose="wave" className="absolute bottom-0 left-[3%] h-[40%]" />
+        <Star5 className="anim-twinkle absolute right-[28%] top-[4%] w-4" />
+        <Flower className="absolute bottom-[4%] right-[24%] w-4" petal="#f27aa5" />
       </div>
 
       <p className="reveal mt-1 inline-flex short:hidden items-center gap-1.5 rounded-full bg-white/80 px-3 py-1 text-[0.8rem] font-extrabold text-ink-soft">

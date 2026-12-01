@@ -1,4 +1,4 @@
-import { getGalleryPhotos, getHeroPhoto } from "@/lib/content";
+import { getAboutMedia, getGalleryPhotos, getHeroPhoto } from "@/lib/content";
 import { SiteShell } from "@/components/SiteShell";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
@@ -14,6 +14,7 @@ export default function Home() {
   // Выполняется при сборке: список фото из public/gallery и фото для главного экрана.
   const photos = getGalleryPhotos();
   const heroPhoto = getHeroPhoto();
+  const aboutMedia = getAboutMedia();
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -35,7 +36,7 @@ export default function Home() {
     <SiteShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Hero photo={heroPhoto} />
-      <About />
+      <About media={aboutMedia} />
       <Groups />
       <Nutrition />
       <Clubs />

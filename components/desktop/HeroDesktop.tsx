@@ -2,9 +2,11 @@
 
 import { ArrowDown, MessageCircle } from "lucide-react";
 import { useLang } from "@/lib/i18n";
-import { asset, illo } from "@/lib/asset";
+import { asset } from "@/lib/asset";
 import { Illo } from "@/components/decor/Illo";
-import { Cloud, HotAirBalloon, PaperPlane, Sparkle } from "@/components/decor/Shapes";
+import { Cloud, HotAirBalloon, PaperPlane, Route } from "@/components/decor/Shapes";
+import { Blob, DotRing, Flower, KidFigure, Medallion, Squiggle, Star5 } from "@/components/decor/Organic";
+import { ShapeFrame } from "@/components/ui/ShapeFrame";
 import { HeroFacts } from "@/components/sections/HeroFacts";
 
 export function HeroDesktop({ photo }: { photo: string | null }) {
@@ -52,40 +54,52 @@ export function HeroDesktop({ photo }: { photo: string | null }) {
 
       {/* Композиция «маленькие путешественники» */}
       <div className="relative mx-auto aspect-square h-[min(66vh,600px)] max-w-full">
-        <Cloud className="anim-drift absolute left-[6%] top-[52%] w-[30%] opacity-95" style={{ ["--dur" as string]: "26s" }} />
-        <Cloud className="anim-drift absolute right-[2%] top-[22%] w-[26%] opacity-90" style={{ ["--dur" as string]: "30s", ["--drift" as string]: "-24px" }} />
+        {/* слои-пятна в стиле аппликации */}
+        <Blob variant={1} fill="#FFE9B0" shadow="#FFD56A66" className="absolute left-[8%] top-[6%] w-[84%]" />
+        <Blob variant={2} fill="#d3ecfc" className="absolute -right-[2%] bottom-[16%] w-[34%] opacity-90" />
+        <DotRing className="anim-spin-slow absolute left-[12%] top-[2%] w-[76%]" />
+        <Cloud paper className="anim-drift absolute left-[0%] top-[46%] w-[28%]" style={{ ["--dur" as string]: "26s" }} />
+        <Cloud paper className="anim-drift absolute right-[0%] top-[20%] w-[24%]" style={{ ["--dur" as string]: "30s", ["--drift" as string]: "-20px" }} />
 
         {photo ? (
           <>
-            <div className="reveal absolute bottom-[6%] right-[4%] h-[72%] w-[64%] overflow-hidden rounded-t-[999px] rounded-b-[40px] border-[6px] border-white bg-sky-light shadow-[var(--shadow-pop)]">
+            <ShapeFrame shape="blob1" border={7} className="reveal absolute bottom-[10%] right-[2%] h-[70%] w-[62%]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={asset(photo)} alt={t.hero.photoAlt} className="size-full object-cover" fetchPriority="high" />
-            </div>
-            <div className="anim-bob absolute left-[2%] top-[2%] h-[50%]" style={{ ["--dur" as string]: "7s" }}>
-              <HotAirBalloon className="h-full w-auto drop-shadow-[0_18px_22px_rgb(37_68_95/0.25)]" passengers={[illo("boy"), illo("girl")]} label={t.hero.sceneAlt} />
+            </ShapeFrame>
+            <div className="anim-bob absolute left-[6%] top-[0%] h-[48%]" style={{ ["--dur" as string]: "7s" }}>
+              <HotAirBalloon className="h-full w-auto drop-shadow-[0_18px_22px_rgb(37_68_95/0.25)]" passengers label={t.hero.sceneAlt} />
             </div>
           </>
         ) : (
-          <div className="anim-bob absolute left-[24%] top-[3%] h-[80%]" style={{ ["--dur" as string]: "7s" }}>
-            <HotAirBalloon className="h-full w-auto drop-shadow-[0_22px_26px_rgb(37_68_95/0.25)]" passengers={[illo("boy"), illo("girl")]} label={t.hero.sceneAlt} />
-          </div>
+          <>
+            <div className="anim-bob absolute left-[29%] top-[2%] h-[72%]" style={{ ["--dur" as string]: "7s" }}>
+              <HotAirBalloon className="h-full w-auto drop-shadow-[0_22px_26px_rgb(37_68_95/0.25)]" passengers label={t.hero.sceneAlt} />
+            </div>
+            <div className="anim-bob absolute left-[4%] top-[10%] h-[24%]" style={{ ["--dur" as string]: "8.5s", ["--delay" as string]: "-2s" }}>
+              <HotAirBalloon className="h-full w-auto" colors={["#79C99E", "#FFF3D8", "#FF8A7A"]} />
+            </div>
+          </>
         )}
 
-        {!photo && (
-        <div className="anim-bob absolute left-[2%] top-[12%] h-[27%]" style={{ ["--dur" as string]: "8.5s", ["--delay" as string]: "-2s" }}>
-          <HotAirBalloon className="h-full w-auto" colors={["#79C99E", "#FFF3D8", "#FF8A7A"]} />
+        {/* маленькие путешественники на холмике (вид со спины) */}
+        <div className="absolute bottom-[0%] left-[2%] h-[30%] w-[40%]">
+          <span className="absolute bottom-0 left-[4%] h-[18%] w-[92%] rounded-[50%] bg-[#a9dc9a] shadow-[0_5px_0_#79C99E]" />
+          <KidFigure variant="girl" pose="wave" className="absolute bottom-[8%] left-[14%] h-[86%]" />
+          <KidFigure variant="boy" pose="flag" className="absolute bottom-[8%] left-[46%] h-[90%]" />
         </div>
-        )}
-        <Illo name="airplane" className="anim-fly absolute right-[3%] top-[2%] w-[17%]" style={{ ["--rot" as string]: "-8deg" }} eager />
-        {!photo && <Illo name="balloon" className="anim-sway absolute right-[6%] top-[42%] w-[11%]" style={{ ["--delay" as string]: "-1s" }} eager />}
-        <Illo name="kite" className="anim-sway absolute bottom-[12%] left-[3%] w-[14%]" style={{ ["--dur" as string]: "6s" }} eager />
-        {!photo && <PaperPlane className="anim-fly absolute bottom-[2%] right-[18%] w-[34%]" style={{ ["--dur" as string]: "6s" }} />}
-        <Sparkle className="anim-twinkle absolute left-[20%] top-[4%] w-[4%]" />
-        <Sparkle className="anim-twinkle absolute right-[24%] top-[30%] w-[3%]" color="#fff" style={{ ["--delay" as string]: "-1.2s" }} />
-        <Sparkle className="anim-twinkle absolute bottom-[30%] right-[2%] w-[3.5%]" color="#FFB347" style={{ ["--delay" as string]: "-.6s" }} />
-        <div className={`absolute grid size-[15%] ${photo ? "bottom-[2%] left-[14%]" : "bottom-[18%] right-[0%]"} place-items-center rounded-full bg-white/90 shadow-[var(--shadow-soft)]`}>
-          <Illo name="compass" className="size-[72%]" eager />
-        </div>
+
+        <Route className="absolute right-[4%] top-[8%] h-[22%] w-[26%]" d="M10 190 C 120 160 160 60 390 20" opacity={0.3} />
+        <Illo name="airplane" className="anim-fly absolute right-[1%] top-[0%] w-[15%]" style={{ ["--rot" as string]: "-8deg" }} eager />
+        {!photo && <PaperPlane className="anim-fly absolute bottom-[34%] right-[0%] w-[26%]" style={{ ["--dur" as string]: "6s" }} />}
+        <Star5 className="anim-twinkle absolute left-[22%] top-[2%] w-[5.5%]" />
+        <Star5 className="anim-twinkle absolute right-[22%] top-[36%] w-[4%]" color="#FF8A7A" style={{ ["--delay" as string]: "-1.2s" }} />
+        <Flower className="anim-spin-slow absolute bottom-[3%] right-[30%] w-[7%]" petal="#f27aa5" />
+        <Flower className="absolute bottom-[12%] right-[22%] w-[5%]" petal="#FFB347" center="#fff3d8" />
+        <Squiggle className="absolute bottom-[26%] left-[40%] w-[12%] -rotate-12" color="#54B9F2" />
+        <Medallion bg="#ffffff" className="absolute bottom-[4%] right-[2%] size-[15%]">
+          <Illo name="compass" className="size-[66%]" eager />
+        </Medallion>
       </div>
     </div>
   );

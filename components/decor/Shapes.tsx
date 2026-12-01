@@ -3,9 +3,17 @@ import { useId, type CSSProperties } from "react";
 type P = { className?: string; style?: CSSProperties };
 
 /** Пушистое облако. */
-export function Cloud({ className = "", style, tone = "#ffffff" }: P & { tone?: string }) {
+export function Cloud({ className = "", style, tone = "#ffffff", paper = false }: P & { tone?: string; paper?: boolean }) {
   return (
-    <svg viewBox="0 0 200 100" className={`pointer-events-none ${className}`} style={style} aria-hidden="true">
+    <svg viewBox="-2 -2 210 106" className={`pointer-events-none ${className}`} style={style} aria-hidden="true">
+      {paper && (
+        <path
+          d="M38 92c-19 0-32-12-32-27 0-14 11-25 26-26 3-17 18-29 37-29 13 0 24 6 31 15 5-4 12-6 19-6 18 0 32 13 33 30 15 1 26 11 26 23 0 13-11 20-26 20H38z"
+          fill="#9fd3f5"
+          opacity=".55"
+          transform="translate(5 6) scale(.97)"
+        />
+      )}
       <path
         d="M38 92c-19 0-32-12-32-27 0-14 11-25 26-26 3-17 18-29 37-29 13 0 24 6 31 15 5-4 12-6 19-6 18 0 32 13 33 30 15 1 26 11 26 23 0 13-11 20-26 20H38z"
         fill={tone}
@@ -145,7 +153,7 @@ export function HotAirBalloon({
   colors = ["#FFB347", "#FFD56A", "#54B9F2"],
   passengers,
   label,
-}: P & { colors?: [string, string, string] | string[]; passengers?: [string, string]; label?: string }) {
+}: P & { colors?: [string, string, string] | string[]; passengers?: boolean; label?: string }) {
   const [a, b, c] = colors;
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   return (
@@ -184,12 +192,27 @@ export function HotAirBalloon({
         <rect y="196" width="220" height="6" fill={c} opacity=".6" />
         <rect width="220" height="240" fill={`url(#shine-${uid})`} />
       </g>
-      {/* пассажиры */}
+      {/* пассажиры: дети со спины, без лиц — машут руками */}
       {passengers && (
-        <>
-          <image href={passengers[0]} x="60" y="210" width="56" height="56" />
-          <image href={passengers[1]} x="104" y="208" width="58" height="58" />
-        </>
+        <g transform="translate(0 -10)">
+          <path d="M80 258 L66 226" stroke="#54B9F2" strokeWidth="9" strokeLinecap="round" />
+          <circle cx="65" cy="223" r="5.5" fill="#F2C6A0" />
+          <path d="M142 258 L156 228" stroke="#FF8A7A" strokeWidth="9" strokeLinecap="round" />
+          <circle cx="157" cy="225" r="5.5" fill="#F2C6A0" />
+          <circle cx="77" cy="244" r="4" fill="#F2C6A0" />
+          <circle cx="111" cy="244" r="4" fill="#F2C6A0" />
+          <circle cx="94" cy="241" r="17" fill="#7a4b2a" />
+          <path d="M76.5 238 A17.5 17.5 0 0 1 111.5 238 Z" fill="#FFD56A" />
+          <circle cx="94" cy="222" r="3" fill="#FFD56A" />
+          <circle cx="111" cy="246" r="4" fill="#F2C6A0" />
+          <circle cx="145" cy="246" r="4" fill="#F2C6A0" />
+          <circle cx="119" cy="248" r="6" fill="#a35a2e" />
+          <circle cx="137" cy="248" r="6" fill="#a35a2e" />
+          <circle cx="128" cy="243" r="16" fill="#a35a2e" />
+          <path d="M115 236 Q128 224 141 236" stroke="#f27aa5" strokeWidth="4" strokeLinecap="round" fill="none" />
+          <path d="M119 242 l-6-4 v8z M119 242 l6-4 v8z" fill="#f27aa5" />
+          <path d="M137 242 l-6-4 v8z M137 242 l6-4 v8z" fill="#f27aa5" />
+        </g>
       )}
       {/* корзина */}
       <g>

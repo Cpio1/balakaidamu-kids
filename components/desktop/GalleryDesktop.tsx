@@ -3,7 +3,8 @@
 import { useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLang } from "@/lib/i18n";
-import type { GalleryItem } from "@/components/ui/galleryTypes";
+import { tileShapes, type GalleryItem } from "@/components/ui/galleryTypes";
+import { ShapeFrame } from "@/components/ui/ShapeFrame";
 import { GalleryTileContent } from "@/components/ui/GalleryTile";
 
 const PER_PAGE = 8;
@@ -25,7 +26,7 @@ export function GalleryDesktop({ heading, items, onOpen }: { heading: ReactNode;
       {heading}
       <ul
         className={`reveal mt-[clamp(1rem,3vh,2rem)] grid w-full gap-[clamp(0.75rem,1.6vw,1.25rem)] ${
-          rows === 2 ? "h-[clamp(300px,calc(100svh-var(--hh)-clamp(230px,34vh,330px)),600px)]" : "h-[clamp(220px,calc(100svh-var(--hh)-clamp(260px,40vh,380px)),440px)]"
+          rows === 2 ? "h-[clamp(280px,calc(100svh-var(--hh)-var(--div-h)-clamp(220px,32vh,320px)),600px)]" : "h-[clamp(220px,calc(100svh-var(--hh)-clamp(260px,40vh,380px)),440px)]"
         }`}
         style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`, maxWidth: rows === 2 ? 1120 : Math.min(1120, cols * 340) }}
         aria-label={t.gallery.title}
@@ -36,12 +37,14 @@ export function GalleryDesktop({ heading, items, onOpen }: { heading: ReactNode;
               type="button"
               onClick={() => onOpen(start + i)}
               aria-label={t.gallery.open(start + i + 1)}
-              className="lift group block size-full overflow-hidden rounded-[24px] border-[5px] border-white bg-sky-light shadow-[var(--shadow-soft)]"
+              className="lift group block size-full rounded-[28px]"
               style={{ rotate: ROT[i % ROT.length] }}
             >
-              <span className="block size-full transition-transform duration-500 group-hover:scale-[1.04]">
-                <GalleryTileContent item={item} index={start + i} />
-              </span>
+              <ShapeFrame shape={tileShapes[(start + i) % tileShapes.length]} className="size-full">
+                <span className="block size-full transition-transform duration-500 group-hover:scale-[1.05]">
+                  <GalleryTileContent item={item} index={start + i} />
+                </span>
+              </ShapeFrame>
             </button>
           </li>
         ))}

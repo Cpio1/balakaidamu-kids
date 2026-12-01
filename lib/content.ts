@@ -19,6 +19,21 @@ export function getGalleryPhotos(): GalleryPhoto[] {
     .map((file) => ({ file, src: `/gallery/${encodeURIComponent(file)}` }));
 }
 
+export type Media = { type: "image" | "video"; src: string } | null;
+
+/**
+ * Фото или видео для раздела «Біз туралы»: public/images/main-page2.(jpg|png|webp|mp4|webm).
+ */
+export function getAboutMedia(): Media {
+  for (const ext of [".mp4", ".webm"]) {
+    if (fs.existsSync(path.join(PUBLIC, "images", `main-page2${ext}`))) return { type: "video", src: `/images/main-page2${ext}` };
+  }
+  for (const ext of galleryExtensions) {
+    if (fs.existsSync(path.join(PUBLIC, "images", `main-page2${ext}`))) return { type: "image", src: `/images/main-page2${ext}` };
+  }
+  return null;
+}
+
 /**
  * Фото для главного экрана: положите файл main-page.(jpg|jpeg|png|webp)
  * в public/images/ — он появится в композиции Hero автоматически.

@@ -29,11 +29,23 @@
 :root {
   color-scheme: light only;
   --hh: 64px; /* высота шапки */
+  --div-h: clamp(26px, 7.5vw, 38px); /* высота фигурного перехода между секциями */
   --safe-b: env(safe-area-inset-bottom, 0px);
 }
 @media (min-width: 1024px) {
   :root {
     --hh: 76px;
+    --div-h: clamp(40px, 6vh, 76px);
+  }
+}
+@media (max-height: 800px) and (min-width: 1024px) {
+  :root {
+    --div-h: 32px;
+  }
+}
+@media (max-height: 700px) and (max-width: 1023px) {
+  :root {
+    --div-h: 18px;
   }
 }
 
@@ -78,6 +90,7 @@ body {
     isolation: isolate;
     min-height: calc(100vh - var(--hh));
     min-height: calc(100svh - var(--hh));
+    padding-bottom: var(--div-h);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -100,7 +113,7 @@ body {
     }
   }
   .pad-y {
-    padding-block: clamp(1.25rem, 4.5vh, 3.5rem);
+    padding-block: clamp(0.9rem, 3.6vh, 3.25rem);
   }
 
   /* Типографика */
@@ -242,6 +255,52 @@ body {
     background-size: 26px 26px;
   }
 
+
+  /* ---------- Органические формы для фото и карточек ---------- */
+  .mask-cloud,
+  .mask-wavy,
+  .mask-scallop {
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+  .mask-cloud {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M18 97C6 97 0 87 2 77C3 69 9 63 16 62C11 51 16 37 30 35C34 19 50 8 66 14C77 5 95 12 96 29C100 37 100 48 97 56C100 66 100 82 93 90C89 95 83 97 77 97Z'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M18 97C6 97 0 87 2 77C3 69 9 63 16 62C11 51 16 37 30 35C34 19 50 8 66 14C77 5 95 12 96 29C100 37 100 48 97 56C100 66 100 82 93 90C89 95 83 97 77 97Z'/%3E%3C/svg%3E");
+  }
+  .mask-wavy {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 7Q6.25 0 12.5 7T25 7T37.5 7T50 7T62.5 7T75 7T87.5 7T100 7V93Q93.75 100 87.5 93T75 93T62.5 93T50 93T37.5 93T25 93T12.5 93T0 93Z'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 7Q6.25 0 12.5 7T25 7T37.5 7T50 7T62.5 7T75 7T87.5 7T100 7V93Q93.75 100 87.5 93T75 93T62.5 93T50 93T37.5 93T25 93T12.5 93T0 93Z'/%3E%3C/svg%3E");
+  }
+  .mask-scallop {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M6 6q5.5 -6 11 0q5.5 -6 11 0q5.5 -6 11 0q5.5 -6 11 0q5.5 -6 11 0q5.5 -6 11 0q5.5 -6 11 0q5.5 -6 11 0q6 5.5 0 11q6 5.5 0 11q6 5.5 0 11q6 5.5 0 11q6 5.5 0 11q6 5.5 0 11q6 5.5 0 11q6 5.5 0 11q-5.5 6 -11 0q-5.5 6 -11 0q-5.5 6 -11 0q-5.5 6 -11 0q-5.5 6 -11 0q-5.5 6 -11 0q-5.5 6 -11 0q-5.5 6 -11 0q-6 -5.5 0 -11q-6 -5.5 0 -11q-6 -5.5 0 -11q-6 -5.5 0 -11q-6 -5.5 0 -11q-6 -5.5 0 -11q-6 -5.5 0 -11q-6 -5.5 0 -11Z'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M6 6q5.5 -6 11 0q5.5 -6 11 0q5.5 -6 11 0q5.5 -6 11 0q5.5 -6 11 0q5.5 -6 11 0q5.5 -6 11 0q5.5 -6 11 0q6 5.5 0 11q6 5.5 0 11q6 5.5 0 11q6 5.5 0 11q6 5.5 0 11q6 5.5 0 11q6 5.5 0 11q6 5.5 0 11q-5.5 6 -11 0q-5.5 6 -11 0q-5.5 6 -11 0q-5.5 6 -11 0q-5.5 6 -11 0q-5.5 6 -11 0q-5.5 6 -11 0q-5.5 6 -11 0q-6 -5.5 0 -11q-6 -5.5 0 -11q-6 -5.5 0 -11q-6 -5.5 0 -11q-6 -5.5 0 -11q-6 -5.5 0 -11q-6 -5.5 0 -11q-6 -5.5 0 -11Z'/%3E%3C/svg%3E");
+  }
+  .shape-blob1 {
+    border-radius: 62% 38% 46% 54% / 58% 44% 56% 42%;
+  }
+  .shape-blob2 {
+    border-radius: 42% 58% 62% 38% / 50% 40% 60% 50%;
+  }
+  .shape-blob3 {
+    border-radius: 55% 45% 38% 62% / 42% 58% 42% 58%;
+  }
+  .shape-oval {
+    border-radius: 50%;
+  }
+  .shape-arch {
+    border-radius: 999px 999px 30px 30px;
+  }
+  .shape-drop {
+    border-radius: 54% 12% 54% 54%;
+  }
+  .shape-leaf {
+    border-radius: 14% 62% 14% 62%;
+  }
+
   .no-scrollbar {
     scrollbar-width: none;
   }
@@ -334,6 +393,14 @@ body {
 .anim-twinkle {
   animation: twinkle var(--dur, 3s) ease-in-out infinite;
   animation-delay: var(--delay, 0s);
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.anim-spin-slow {
+  animation: spin-slow var(--dur, 60s) linear infinite;
 }
 .anim-dash {
   animation: dash 6s linear infinite;

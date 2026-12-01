@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLang } from "@/lib/i18n";
-import type { GalleryItem } from "@/components/ui/galleryTypes";
+import { tileShapes, type GalleryItem } from "@/components/ui/galleryTypes";
+import { ShapeFrame } from "@/components/ui/ShapeFrame";
 import { GalleryTileContent } from "@/components/ui/GalleryTile";
 
 /** Компактный слайдер со свайпом (scroll-snap только внутри ленты). */
@@ -32,12 +33,12 @@ export function GalleryMobile({ heading, items, onOpen }: { heading: ReactNode; 
   };
 
   return (
-    <div className="relative z-10 flex flex-col items-center py-[clamp(1.25rem,4svh,2.5rem)] lg:hidden">
+    <div className="relative z-10 flex flex-col items-center py-[clamp(1rem,3.5svh,2.25rem)] lg:hidden">
       <div className="container-x">{heading}</div>
       <ul
         ref={track}
         aria-label={t.gallery.title}
-        className="no-scrollbar reveal mt-[clamp(0.75rem,2.4svh,1.25rem)] flex w-full snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-[11vw] pb-3 pt-1"
+        className="no-scrollbar reveal mt-[clamp(0.75rem,2.4svh,1.25rem)] flex w-full snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-[11vw] pb-4 pt-2"
       >
         {items.map((item, i) => (
           <li key={i} className="w-[78vw] max-w-[360px] shrink-0 snap-center">
@@ -45,9 +46,11 @@ export function GalleryMobile({ heading, items, onOpen }: { heading: ReactNode; 
               type="button"
               onClick={() => onOpen(i)}
               aria-label={t.gallery.open(i + 1)}
-              className="block aspect-[4/5] max-h-[min(50svh,440px)] w-full overflow-hidden rounded-[26px] border-[5px] border-white bg-sky-light shadow-[var(--shadow-soft)]"
+              className="block aspect-[4/5] max-h-[min(48svh,430px)] w-full rounded-[26px]"
             >
-              <GalleryTileContent item={item} index={i} />
+              <ShapeFrame shape={tileShapes[i % tileShapes.length]} className="size-full">
+                <GalleryTileContent item={item} index={i} />
+              </ShapeFrame>
             </button>
           </li>
         ))}

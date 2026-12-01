@@ -7,7 +7,7 @@ const pub = new URL("../public/", import.meta.url);
 const b64 = async (n) => "data:image/webp;base64," + (await readFile(new URL(`illustrations/${n}.webp`, pub))).toString("base64");
 const png = async (n, s) => "data:image/png;base64," + (await sharp(await readFile(new URL(`illustrations/${n}.webp`, pub))).resize(s, s).png().toBuffer()).toString("base64");
 
-const boy = await png("boy", 120), girl = await png("girl", 120), plane = await png("airplane", 150), sun = await png("sun", 130), compass = await png("compass", 90);
+const plane = await png("airplane", 150), sun = await png("sun", 130), compass = await png("compass", 90);
 void b64;
 
 const balloon = (x, y, s, a, b, c) => `
@@ -32,8 +32,6 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.
 <image href="${sun}" x="1030" y="30" width="130" height="130"/>
 <image href="${plane}" x="560" y="40" width="130" height="130"/>
 ${balloon(770, 110, 1.25, "#FFB347", "#FFD56A", "#54B9F2")}
-<image href="${boy}" x="${770 + 62 * 1.25}" y="${110 + 210 * 1.25}" width="${52 * 1.25}" height="${52 * 1.25}"/>
-<image href="${girl}" x="${770 + 106 * 1.25}" y="${110 + 208 * 1.25}" width="${54 * 1.25}" height="${54 * 1.25}"/>
 <g transform="translate(${770} ${110}) scale(1.25)"><rect x="62" y="258" width="96" height="50" rx="12" fill="#d79b5c"/><rect x="58" y="254" width="104" height="14" rx="7" fill="#b97a3c"/></g>
 ${balloon(640, 260, 0.5, "#79C99E", "#FFF3D8", "#FF8A7A")}
 <image href="${compass}" x="80" y="80" width="80" height="80"/>

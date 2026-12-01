@@ -41,9 +41,10 @@ export function ContactActions({ compact = false }: { compact?: boolean }) {
 export function ContactRows({ compact = false }: { compact?: boolean }) {
   const { t } = useLang();
   const rows = [
-    { icon: "pin", bg: "#FFE3DE", label: t.contacts.addressLabel, value: <span>{t.contacts.address}</span> },
+    { icon: "pin", shape: "shape-drop", bg: "#FFE3DE", label: t.contacts.addressLabel, value: <span>{t.contacts.address}</span> },
     {
       icon: "phone",
+      shape: "shape-blob1",
       bg: "#E5F5FF",
       label: t.contacts.phoneLabel,
       value: (
@@ -52,14 +53,14 @@ export function ContactRows({ compact = false }: { compact?: boolean }) {
         </a>
       ),
     },
-    { icon: "clock", bg: "#FFF3D8", label: t.contacts.hoursLabel, value: <span className="whitespace-nowrap">{site.hours}</span> },
+    { icon: "clock", shape: "shape-blob2", bg: "#FFF3D8", label: t.contacts.hoursLabel, value: <span className="whitespace-nowrap">{site.hours}</span> },
   ];
   return (
     <dl className={`grid ${compact ? "gap-2" : "gap-[clamp(0.6rem,1.8vh,1rem)]"}`}>
       {rows.map((r) => (
         <div key={r.icon} className="flex items-center gap-3">
           <dt className="contents">
-            <span aria-hidden="true" className={`grid shrink-0 place-items-center rounded-2xl ${compact ? "size-10" : "size-[clamp(42px,6vh,52px)]"}`} style={{ background: r.bg }}>
+            <span aria-hidden="true" className={`grid shrink-0 place-items-center ${r.shape} ${compact ? "size-10" : "size-[clamp(42px,6vh,52px)]"}`} style={{ background: r.bg }}>
               <Illo name={r.icon} className="size-[66%]" />
             </span>
             <span className="sr-only">{r.label}</span>
