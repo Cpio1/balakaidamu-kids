@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { useLang } from "@/lib/i18n";
 import { meals } from "@/data/site";
 import { Illo } from "@/components/decor/Illo";
+import { Flower, Star5 } from "@/components/decor/Organic";
 import { MealPlate } from "@/components/ui/MealPlate";
 
 export function NutritionDesktop({ heading }: { heading: ReactNode }) {
@@ -17,10 +18,10 @@ export function NutritionDesktop({ heading }: { heading: ReactNode }) {
           <div className="relative h-[clamp(110px,19vh,180px)] w-[clamp(130px,22vh,210px)]">
             <span aria-hidden="true" className="shape-blob2 absolute inset-x-[-8%] bottom-[-6%] top-[18%] bg-[#ffe9c2]" />
             <Illo name="basket" className="absolute bottom-0 left-0 w-full" />
-            <Illo name="apple" className="anim-bob absolute -top-[2%] left-[18%] w-[28%]" style={{ ["--delay" as string]: "-1s" }} />
-            <Illo name="banana" className="anim-bob absolute left-[46%] top-[4%] w-[28%] rotate-12" style={{ ["--delay" as string]: "-2.4s" }} />
-            <Illo name="carrot" className="absolute -left-[12%] bottom-0 w-[24%] -rotate-12" />
-            <Illo name="broccoli" className="absolute -right-[10%] bottom-[2%] w-[26%]" />
+            <Flower className="anim-bob absolute left-[8%] top-[2%] w-[18%]" petal="#FF8A7A" style={{ ["--delay" as string]: "-1s" }} />
+            <Star5 className="anim-twinkle absolute right-[6%] top-[0%] w-[14%]" />
+            <Flower className="absolute -left-[10%] bottom-[2%] w-[16%]" petal="#FFD56A" center="#FF8A7A" />
+            <Flower className="absolute -right-[8%] bottom-[6%] w-[14%]" petal="#79C99E" center="#fff3d8" />
           </div>
           <div className="anim-spin-slow mb-3 drop-shadow-[0_10px_14px_rgb(240_189_60/0.6)]" style={{ ["--dur" as string]: "40s" }}>
             <div className="mask-scallop grid size-[clamp(92px,14vh,126px)] place-items-center bg-sun text-center">
@@ -43,7 +44,7 @@ export function NutritionDesktop({ heading }: { heading: ReactNode }) {
         <ol className="relative grid grid-cols-2 gap-x-[clamp(1rem,2.4vw,2.5rem)] gap-y-[clamp(0.5rem,2vh,1.25rem)] px-[clamp(1.5rem,4vw,3.5rem)] py-[clamp(1rem,3.2vh,2rem)]">
           {meals.map((m, i) => (
             <li key={m.key} className="reveal flex justify-center" style={{ ["--delay" as string]: `${i * 0.08}s` }}>
-              <MealPlate index={i + 1} label={t.nutrition.meals[m.key]} images={m.images} size="clamp(104px, 17.5vh, 172px)" />
+              <MealPlate index={i + 1} label={t.nutrition.meals[m.key]} photo={m.photo} side={"side" in m ? m.side : undefined} alt={t.nutrition.photoAlt[m.key]} size="clamp(104px, 17.5vh, 172px)" />
             </li>
           ))}
         </ol>

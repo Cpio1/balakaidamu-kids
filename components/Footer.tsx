@@ -4,6 +4,7 @@ import { ArrowUp } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { navItems } from "@/data/navigation";
 import { site } from "@/data/site";
+import { foodPhotoCredits } from "@/data/foodPhotos";
 import { Bunting } from "@/components/decor/Shapes";
 import { Logo } from "@/components/ui/Logo";
 
@@ -42,10 +43,23 @@ export function Footer() {
         <p>
           © {year} {t.officialName}. {t.footer.rights}
         </p>
-        <p className="flex items-center gap-4">
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <a href="https://github.com/microsoft/fluentui-emoji" target="_blank" rel="noopener noreferrer" className="underline decoration-white/30 underline-offset-2 hover:text-white">
             {t.footer.credits}
           </a>
+          <span>
+            {t.nutrition.photoCredits}:{" "}
+            {foodPhotoCredits.map((c, i) => (
+              <span key={c.file}>
+                {i > 0 && ", "}
+                <a href={c.source} target="_blank" rel="noopener noreferrer" className="underline decoration-white/30 underline-offset-2 hover:text-white">
+                  {c.author}
+                </a>{" "}
+                ({c.license})
+              </span>
+            ))}{" "}
+            — Wikimedia Commons
+          </span>
           <a href="#home" className="inline-flex items-center gap-1 font-bold text-white hover:text-sun">
             <ArrowUp className="size-4" aria-hidden="true" />
             {t.footer.toTop}

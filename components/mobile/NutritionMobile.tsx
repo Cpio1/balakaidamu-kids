@@ -17,16 +17,16 @@ export function NutritionMobile({ heading }: { heading: ReactNode }) {
         </span>
         {t.nutrition.text}
       </p>
-      <div className="reveal relative mt-[clamp(0.75rem,2.4svh,1.25rem)] w-full max-w-[420px]">
+      <div className="reveal relative mt-[clamp(0.75rem,2.4svh,1.25rem)] w-full max-w-[420px] short:mt-2">
         <div aria-hidden="true" className="absolute inset-0 rotate-[-1.5deg] drop-shadow-[0_10px_14px_rgb(37_68_95/0.18)]">
           <div className="mask-scallop size-full bg-white p-1.5">
             <div className="picnic mask-scallop size-full" />
           </div>
         </div>
-        <ol className="relative grid grid-cols-2 gap-x-2 gap-y-[clamp(0.4rem,1.4svh,0.8rem)] px-[clamp(0.8rem,3vw,1.2rem)] py-[clamp(0.8rem,2.4svh,1.2rem)]">
+        <ol className="relative grid grid-cols-2 gap-x-2 gap-y-[clamp(0.4rem,1.4svh,0.8rem)] px-[clamp(0.8rem,3vw,1.2rem)] py-[clamp(0.8rem,2.4svh,1.2rem)] short:gap-y-1 short:py-2">
           {meals.map((m, i) => (
             <li key={m.key} className="flex justify-center">
-              <MealPlate index={i + 1} label={t.nutrition.meals[m.key]} images={m.images} size="min(31vw, 14.5svh, 140px)" />
+              <MealPlate index={i + 1} label={t.nutrition.meals[m.key]} photo={m.photo} side={"side" in m ? m.side : undefined} alt={t.nutrition.photoAlt[m.key]} size="min(31vw, 14.5svh, 140px)" />
             </li>
           ))}
         </ol>

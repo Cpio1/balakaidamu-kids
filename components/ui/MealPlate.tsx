@@ -1,16 +1,28 @@
-import { Illo } from "@/components/decor/Illo";
+import { asset } from "@/lib/asset";
 
-/** Тарелка с декоративными (не меню!) иллюстрациями еды. */
-export function MealPlate({ index, label, images, size }: { index: number; label: string; images: readonly string[]; size: string }) {
+/**
+ * Тарелка с иллюстративной фотографией блюда (не фактическое меню!).
+ * Фото заполняет круг (object-fit: cover); для обеда — второе фото в маленькой тарелке сбоку.
+ */
+export function MealPlate({ index, label, photo, side, alt, size }: { index: number; label: string; photo: string; side?: string; alt: string; size: string }) {
   return (
     <figure className="flex flex-col items-center">
       <div
-        className="lift relative grid aspect-square place-items-center rounded-full bg-white shadow-[0_14px_26px_-14px_rgb(37_68_95/0.55),inset_0_0_0_6px_#f3f8fc]"
+        className="lift relative aspect-square rounded-full bg-white shadow-[0_14px_26px_-14px_rgb(37_68_95/0.55),inset_0_0_0_6px_#f3f8fc]"
         style={{ width: size }}
       >
-        <span className="absolute inset-[13%] rounded-full border-2 border-dashed border-sky/25" />
-        <Illo name={images[0]} className="absolute left-[16%] top-[18%] w-[52%] -rotate-6" />
-        <Illo name={images[1]} className="absolute bottom-[14%] right-[13%] w-[38%] rotate-6" />
+        {/* фото в круглой маске внутри тарелки */}
+        <div className="absolute inset-[9%] overflow-hidden rounded-full bg-[#f3f8fc] shadow-[inset_0_2px_6px_rgb(37_68_95/0.15)]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={asset(photo)} alt={alt} width={560} height={560} loading="lazy" decoding="async" className="size-full object-cover" />
+        </div>
+        <span aria-hidden="true" className="pointer-events-none absolute inset-[9%] rounded-full shadow-[inset_0_0_0_2px_rgb(255_255_255/0.7)]" />
+        {side && (
+          <div className="absolute -bottom-[2%] -right-[4%] aspect-square w-[40%] overflow-hidden rounded-full border-[3px] border-white bg-white shadow-[0_8px_16px_-8px_rgb(37_68_95/0.6)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={asset(side)} alt="" width={560} height={560} loading="lazy" decoding="async" className="size-full object-cover" />
+          </div>
+        )}
         <span className="absolute -left-1 -top-1 grid size-[28%] place-items-center rounded-full border-[3px] border-white bg-orange font-display text-[clamp(0.9rem,2.2vh,1.25rem)] font-extrabold text-white shadow-[var(--shadow-soft)]">
           {index}
         </span>
