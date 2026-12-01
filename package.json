@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "npx serve out",
-    "images": "node scripts/fetch-illustrations.mjs"
+    "images": "node scripts/fetch-illustrations.mjs",
+    "prebuild": "node scripts/optimize-food.mjs",
+    "food": "node scripts/optimize-food.mjs",
+    "predev": "node scripts/optimize-food.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.85.0",

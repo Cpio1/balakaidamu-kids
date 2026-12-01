@@ -54,14 +54,14 @@ export const sectionIds = [
 export type SectionId = (typeof sectionIds)[number];
 
 /**
- * Приёмы пищи (предварительно) и иллюстративные фотографии блюд из public/images/food/.
- * Фото не отражают фактическое меню. Чтобы заменить фото — положите файл в public/images/food/
- * и укажите путь здесь; авторство фото — в data/foodPhotos.ts.
+ * Приёмы пищи (предварительно) и иллюстративные фото блюд.
+ * Исходные фото лежат в public/images/food/, кадрирование задаётся в data/food-photos.json,
+ * лёгкие квадратные копии (public/images/food/optimized/) создаются автоматически при сборке.
  */
 export const meals = [
-  { key: "breakfast", photo: "/images/food/breakfast-porridge.webp" },
-  { key: "vitamin", photo: "/images/food/vitamin-fruit.webp" },
-  { key: "lunch", photo: "/images/food/lunch-soup.webp", side: "/images/food/lunch-main.webp" },
-  { key: "snack", photo: "/images/food/snack-syrniki.webp" },
+  { key: "breakfast", photo: "/images/food/optimized/breakfast.webp" },
+  { key: "vitamin", photo: "/images/food/optimized/vitamin.webp" },
+  { key: "lunch", photo: "/images/food/optimized/lunch.webp" },
+  { key: "snack", photo: "/images/food/optimized/snack.webp" },
 ] as const;
 export type MealKey = (typeof meals)[number]["key"];

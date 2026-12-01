@@ -44,7 +44,7 @@ export function NutritionDesktop({ heading }: { heading: ReactNode }) {
         <ol className="relative grid grid-cols-2 gap-x-[clamp(1rem,2.4vw,2.5rem)] gap-y-[clamp(0.5rem,2vh,1.25rem)] px-[clamp(1.5rem,4vw,3.5rem)] py-[clamp(1rem,3.2vh,2rem)]">
           {meals.map((m, i) => (
             <li key={m.key} className="reveal flex justify-center" style={{ ["--delay" as string]: `${i * 0.08}s` }}>
-              <MealPlate index={i + 1} label={t.nutrition.meals[m.key]} photo={m.photo} side={"side" in m ? m.side : undefined} alt={t.nutrition.photoAlt[m.key]} size="clamp(104px, 17.5vh, 172px)" />
+              <MealPlate index={i + 1} label={t.nutrition.meals[m.key]} photo={m.photo} alt={t.nutrition.photoAlt[m.key]} size="clamp(104px, 17.5vh, 172px)" />
             </li>
           ))}
         </ol>

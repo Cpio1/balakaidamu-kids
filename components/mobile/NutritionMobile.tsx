@@ -26,7 +26,7 @@ export function NutritionMobile({ heading }: { heading: ReactNode }) {
         <ol className="relative grid grid-cols-2 gap-x-2 gap-y-[clamp(0.4rem,1.4svh,0.8rem)] px-[clamp(0.8rem,3vw,1.2rem)] py-[clamp(0.8rem,2.4svh,1.2rem)] short:gap-y-1 short:py-2">
           {meals.map((m, i) => (
             <li key={m.key} className="flex justify-center">
-              <MealPlate index={i + 1} label={t.nutrition.meals[m.key]} photo={m.photo} side={"side" in m ? m.side : undefined} alt={t.nutrition.photoAlt[m.key]} size="min(31vw, 14.5svh, 140px)" />
+              <MealPlate index={i + 1} label={t.nutrition.meals[m.key]} photo={m.photo} alt={t.nutrition.photoAlt[m.key]} size="min(31vw, 14.5svh, 140px)" />
             </li>
           ))}
         </ol>

@@ -26,6 +26,7 @@ npm run build    # статический сайт в папке out/
 | Иконки направлений и темы групп | `data/decor.ts` |
 
 ### Фотографии
+- **Питание:** исходные фото — `public/images/food/` (`breakfast.jpg`, `vitamin-fruit.jpg`, `lunch.jpg`, `snack-syrniki.jpg`). Центр кадра для круглых тарелок — `data/food-photos.json`. Лёгкие копии создаются автоматически при `npm run build` / `npm run dev` (или вручную: `npm run food`).
 - **Галерея:** положите файлы `.jpg/.jpeg/.png/.webp` в `public/gallery/` — они подхватятся при сборке автоматически. Пока папка пуста, показываются аккуратные плейсхолдеры «Фото скоро появятся».
 - **Главный экран:** положите `public/images/main-page.jpg` (или .png/.webp) — фото появится в арочной рамке в Hero.
 

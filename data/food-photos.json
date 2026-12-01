@@ -1,0 +1,7 @@
+{
+  "_comment": "Фото питания: исходники в public/images/food/. x/y — центр блюда (доля ширины/высоты), zoom — приближение (1 = вся короткая сторона). Квадратные лёгкие копии для тарелок создаются автоматически при сборке (scripts/optimize-food.mjs).",
+  "breakfast": { "src": "breakfast.jpg", "x": 0.55, "y": 0.62, "zoom": 1.27 },
+  "vitamin": { "src": "vitamin-fruit.jpg", "x": 0.55, "y": 0.55, "zoom": 1.4 },
+  "lunch": { "src": "lunch.jpg", "x": 0.6, "y": 0.64, "zoom": 1.2 },
+  "snack": { "src": "snack-syrniki.jpg", "x": 0.56, "y": 0.36, "zoom": 1.67 }
+}
