@@ -2,9 +2,9 @@ import type { NextConfig } from "next";
 
 /**
  * basePath is taken from the environment so the repository name is never hard-coded:
- *  - GitHub Pages (project site): the deploy workflow passes the value from
- *    actions/configure-pages, e.g. "/balakaidamu-landing".
- *  - Custom domain / Vercel / user site: the variable is empty → site is served from "/".
+ *  - Custom domain (production, https://balakai-damu2023.edu.kz) / Vercel / local:
+ *    the variable is empty → site is served from "/".
+ *  - GitHub Pages project site without a custom domain: set it to "/<repo>".
  */
 const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
 

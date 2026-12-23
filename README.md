@@ -55,9 +55,10 @@ scripts/             загрузка иллюстраций, генерация
 2. Settings → Pages → Source: **GitHub Actions**.
 3. Каждый push в `main` (или ручной запуск) собирает и публикует сайт (`.github/workflows/deploy.yml`).
 
-`basePath` не прописан жёстко: workflow берёт его из `actions/configure-pages`
-(`/<имя-репозитория>` для project-сайта, пусто — для собственного домена).
-Для собственного домена укажите его в Settings → Pages → Custom domain.
+Сайт публикуется в корне собственного домена `balakai-damu2023.edu.kz`:
+workflow собирает его с пустым `NEXT_PUBLIC_BASE_PATH`. Домен указан в
+Settings → Pages → Custom domain и в `public/CNAME`. При смене домена обновите
+оба места и `NEXT_PUBLIC_SITE_URL` в workflow.
 
 ### Vercel
 Импортируйте репозиторий — настройки по умолчанию (`npm run build`, папка `out`).

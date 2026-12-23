@@ -28,19 +28,18 @@ jobs:
           cache: npm
 
       - name: Configure GitHub Pages
-        id: pages
         uses: actions/configure-pages@v5
 
       - name: Install dependencies
         run: npm ci
 
-      # base_path берётся из настроек Pages: "/<repo>" для project-сайта
-      # или пустая строка для собственного домена / <user>.github.io.
+      # Сайт живёт в корне собственного домена, поэтому basePath всегда пустой
+      # и не зависит от того, что вернёт actions/configure-pages.
       - name: Build static export
         run: npm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          NEXT_PUBLIC_BASE_PATH: ""
+          NEXT_PUBLIC_SITE_URL: https://balakai-damu2023.edu.kz
           NEXT_TELEMETRY_DISABLED: 1
 
       - name: Ensure .nojekyll
