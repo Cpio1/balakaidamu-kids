@@ -45,7 +45,7 @@ export function GroupsDesktop({ heading }: { heading: ReactNode }) {
                     <div className="anim-bob mt-2 grid aspect-square h-[clamp(58px,10vh,118px)] place-items-center" style={{ ["--delay" as string]: `${-i * 1.3}s` }}>
                       <GroupIcon icon={g.icon} className="drop-shadow-[0_12px_14px_rgb(37_68_95/0.2)]" />
                     </div>
-                    <h3 className="t-h3 mt-2 text-[clamp(1.6rem,2.3vw,2.2rem)] text-ink">{t.groups.groupName(i + 1)}</h3>
+                    <h3 className="t-h3 mt-2 text-[clamp(1.6rem,2.3vw,2.2rem)] text-ink" lang="kk">{site.groupNames[i]}</h3>
                     <svg aria-hidden="true" viewBox="0 0 200 12" preserveAspectRatio="none" className="my-[clamp(0.6rem,1.8vh,1rem)] h-3 w-full">
                       <path d="M2 6 Q 12 0 22 6 T 42 6 T 62 6 T 82 6 T 102 6 T 122 6 T 142 6 T 162 6 T 182 6 T 198 6" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
                     </svg>

@@ -17,7 +17,7 @@ export function AboutMobile({ heading, media }: { heading: ReactNode; media: Abo
     <div className="container-x relative z-10 flex flex-col items-center py-[clamp(1rem,3.5svh,2.25rem)] lg:hidden">
       {heading}
       {media ? (
-        <ShapeFrame shape="cloud" border={4} className="reveal mt-3 aspect-[16/10] w-full max-w-[360px] short:max-w-[260px]">
+        <ShapeFrame shape="soft2" border={4} className="reveal mt-3 aspect-[4/3] w-full max-w-[300px] short:max-w-[216px]">
           <AboutMediaView media={media} />
         </ShapeFrame>
       ) : (

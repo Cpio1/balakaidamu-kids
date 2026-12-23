@@ -38,7 +38,7 @@ export function GroupsMobile({ heading }: { heading: ReactNode }) {
                 <p className="text-[0.7rem] font-extrabold uppercase tracking-[0.12em]" style={{ color: g.accent }}>
                   {t.groups.themes[i]}
                 </p>
-                <h3 className="font-display text-[1.35rem] font-extrabold leading-tight text-ink">{t.groups.groupName(i + 1)}</h3>
+                <h3 className="font-display text-[1.35rem] font-extrabold leading-tight text-ink" lang="kk">{site.groupNames[i]}</h3>
                 <p className="mt-0.5 truncate text-[0.85rem] font-bold text-ink-soft">{t.groups.focus[i].join(" · ")}</p>
               </div>
             </article>

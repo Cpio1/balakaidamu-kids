@@ -16,7 +16,7 @@ export function GalleryTileContent({ item, index, large = false }: { item: Galle
         alt={item.caption?.[lang] ?? t.gallery.photoAlt(index + 1)}
         loading={large ? "eager" : "lazy"}
         decoding="async"
-        className={`size-full ${large ? "object-contain" : "object-cover"}`}
+        className={large ? "block h-auto max-h-[min(76svh,820px)] w-auto max-w-[min(calc(92vw-8px),1092px)]" : "size-full object-cover"}
         draggable={false}
       />
     );

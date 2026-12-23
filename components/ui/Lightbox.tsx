@@ -91,7 +91,7 @@ export function Lightbox({ items, index, onChange }: Props) {
       </div>
 
       <figure className="flex max-h-full w-full max-w-[1100px] flex-col items-center" onClick={(e) => e.target === e.currentTarget && close()}>
-        <div className="h-[min(76svh,820px)] w-[min(92vw,1100px)] overflow-hidden rounded-[24px] border-4 border-white bg-white/10 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.5)]">
+        <div className={`${item.kind === "photo" ? "" : "h-[min(76svh,820px)] w-[min(92vw,1100px)]"} overflow-hidden rounded-[24px] border-4 border-white bg-white/10 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.5)]`}>
           <GalleryTileContent key={index} item={item} index={index} large />
         </div>
         {caption && <figcaption className="mt-3 rounded-full bg-white/90 px-4 py-1.5 text-center font-bold text-ink">{caption}</figcaption>}

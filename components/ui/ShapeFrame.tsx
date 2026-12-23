@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 
-export type FrameShape = "cloud" | "wavy" | "scallop" | "blob1" | "blob2" | "blob3" | "oval" | "arch" | "drop" | "leaf";
+export type FrameShape = "cloud" | "wavy" | "scallop" | "blob1" | "blob2" | "blob3" | "oval" | "arch" | "drop" | "leaf" | "soft1" | "soft2" | "soft3";
 
 const MASKED: FrameShape[] = ["cloud", "wavy", "scallop"];
 

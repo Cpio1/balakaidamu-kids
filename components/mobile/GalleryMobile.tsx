@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLang } from "@/lib/i18n";
-import { tileShapes, type GalleryItem } from "@/components/ui/galleryTypes";
+import { tileShape, type GalleryItem } from "@/components/ui/galleryTypes";
 import { ShapeFrame } from "@/components/ui/ShapeFrame";
 import { GalleryTileContent } from "@/components/ui/GalleryTile";
 
@@ -38,17 +38,17 @@ export function GalleryMobile({ heading, items, onOpen }: { heading: ReactNode; 
       <ul
         ref={track}
         aria-label={t.gallery.title}
-        className="no-scrollbar reveal mt-[clamp(0.75rem,2.4svh,1.25rem)] flex w-full snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-[11vw] pb-4 pt-2"
+        className="no-scrollbar reveal mt-[clamp(0.75rem,2.4svh,1.25rem)] flex w-full snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-[8vw] pb-4 pt-2"
       >
         {items.map((item, i) => (
-          <li key={i} className="w-[78vw] max-w-[360px] shrink-0 snap-center">
+          <li key={i} className="w-[84vw] max-w-[520px] shrink-0 snap-center">
             <button
               type="button"
               onClick={() => onOpen(i)}
               aria-label={t.gallery.open(i + 1)}
-              className="block aspect-[4/5] max-h-[min(48svh,430px)] w-full rounded-[26px]"
+              className="block aspect-[4/3] w-full rounded-[26px]"
             >
-              <ShapeFrame shape={tileShapes[i % tileShapes.length]} className="size-full">
+              <ShapeFrame shape={tileShape(item, i)} className="size-full">
                 <GalleryTileContent item={item} index={i} />
               </ShapeFrame>
             </button>

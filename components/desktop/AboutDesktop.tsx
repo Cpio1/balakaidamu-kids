@@ -17,7 +17,7 @@ export function AboutDesktop({ heading, media }: { heading: ReactNode; media: Ab
       <div className="reveal relative mx-auto aspect-square h-[min(60vh,520px)] max-w-full">
         <DotRing className="anim-spin-slow absolute inset-[2%]" opacity={0.28} />
         {media ? (
-          <ShapeFrame shape="drop" border={7} className="absolute inset-[13%]">
+          <ShapeFrame shape="soft2" border={7} className="absolute inset-x-0 top-[14%] aspect-[4/3]">
             <AboutMediaView media={media} />
           </ShapeFrame>
         ) : (
@@ -30,10 +30,10 @@ export function AboutDesktop({ heading, media }: { heading: ReactNode; media: Ab
             </div>
           </ShapeFrame>
         )}
-        <Medallion bg="#E5F5FF" className="anim-bob absolute left-[-2%] top-[14%] size-[25%]" style={{ ["--delay" as string]: "-1s" }}>
+        <Medallion bg="#E5F5FF" className={`anim-bob absolute ${media ? "left-[-5%] top-[2%] size-[21%]" : "left-[-2%] top-[14%] size-[25%]"}`} style={{ ["--delay" as string]: "-1s" }}>
           <KidFigure variant="boy" pose="map" className="h-[80%]" />
         </Medallion>
-        <Medallion bg="#FDE7EF" className="anim-bob absolute right-[-2%] top-[8%] size-[25%]" style={{ ["--delay" as string]: "-3s" }}>
+        <Medallion bg="#FDE7EF" className={`anim-bob absolute ${media ? "right-[-5%] top-[2%] size-[21%]" : "right-[-2%] top-[8%] size-[25%]"}`} style={{ ["--delay" as string]: "-3s" }}>
           <KidFigure variant="girl" pose="wave" className="h-[80%]" />
         </Medallion>
         <Medallion bg="#FFF3D8" className="absolute bottom-[2%] left-[10%] size-[18%]">

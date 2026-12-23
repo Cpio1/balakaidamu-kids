@@ -63,11 +63,11 @@ export function HeroDesktop({ photo }: { photo: string | null }) {
 
         {photo ? (
           <>
-            <ShapeFrame shape="blob1" border={7} className="reveal absolute bottom-[10%] right-[2%] h-[70%] w-[62%]">
+            <ShapeFrame shape="soft1" border={7} className="reveal absolute bottom-[14%] right-[-3%] aspect-[4/3] w-[88%]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={asset(photo)} alt={t.hero.photoAlt} className="size-full object-cover" fetchPriority="high" />
             </ShapeFrame>
-            <div className="anim-bob absolute left-[6%] top-[0%] h-[48%]" style={{ ["--dur" as string]: "7s" }}>
+            <div className="anim-bob absolute left-[-3%] top-[-3%] h-[42%]" style={{ ["--dur" as string]: "7s" }}>
               <HotAirBalloon className="h-full w-auto drop-shadow-[0_18px_22px_rgb(37_68_95/0.25)]" passengers label={t.hero.sceneAlt} />
             </div>
           </>

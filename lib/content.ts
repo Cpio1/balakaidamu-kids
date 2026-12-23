@@ -1,22 +1,32 @@
 import "server-only";
 import fs from "node:fs";
 import path from "node:path";
-import { galleryExtensions } from "@/data/gallery";
+import { galleryCaptions, galleryExtensions } from "@/data/gallery";
 
 const PUBLIC = path.join(process.cwd(), "public");
 
 export type { GalleryPhoto } from "./types";
 import type { GalleryPhoto } from "./types";
 
-/** Читает public/gallery во время сборки (совместимо со статическим экспортом). */
-export function getGalleryPhotos(): GalleryPhoto[] {
-  const dir = path.join(PUBLIC, "gallery");
-  if (!fs.existsSync(dir)) return [];
+const listImages = (dir: string, test: (file: string) => boolean = () => true): GalleryPhoto[] => {
+  const abs = path.join(PUBLIC, dir);
+  if (!fs.existsSync(abs)) return [];
   return fs
-    .readdirSync(dir)
-    .filter((f) => galleryExtensions.includes(path.extname(f).toLowerCase()))
-    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-    .map((file) => ({ file, src: `/gallery/${encodeURIComponent(file)}` }));
+    .readdirSync(abs)
+    .filter((f) => galleryExtensions.includes(path.extname(f).toLowerCase()) && test(f))
+    .map((file) => ({ file, src: `/${dir}/${encodeURIComponent(file)}` }));
+};
+
+/**
+ * Фото галереи: public/gallery/* и public/images/image1, image2, …
+ * Читаются во время сборки (совместимо со статическим экспортом).
+ */
+export function getGalleryPhotos(): GalleryPhoto[] {
+  const order = Object.keys(galleryCaptions);
+  const rank = (p: GalleryPhoto) => (order.includes(p.file) ? order.indexOf(p.file) : order.length);
+  return [...listImages("gallery"), ...listImages("images", (f) => /^image\d+\./i.test(f))].sort(
+    (a, b) => rank(a) - rank(b) || a.file.localeCompare(b.file, undefined, { numeric: true }),
+  );
 }
 
 export type Media = { type: "image" | "video"; src: string } | null;

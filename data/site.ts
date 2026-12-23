@@ -11,6 +11,8 @@ export const site = {
   hours: "07:30–18:00",
   ages: "2–5",
   groupsCount: 3,
+  /** Официальные названия групп — на казахском во всех языковых версиях. */
+  groupNames: ["«Жалын»", "«Бозторғай»", "«Балақай»"],
   mealsPerDay: 4,
 
   /**
@@ -26,7 +28,7 @@ export const site = {
    * Ссылка на папку с документами (Google Drive / Облако Mail.ru).
    * Пока строка пустая, кнопка «Посмотреть документы» неактивна.
    */
-  documentsUrl: "",
+  documentsUrl: "https://cloud.mail.ru/public/abFy/sXDd3VH2M",
 
   /** Адрес для поиска маршрута (без выдуманных координат). */
   mapQuery:

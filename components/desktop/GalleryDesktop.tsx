@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLang } from "@/lib/i18n";
-import { tileShapes, type GalleryItem } from "@/components/ui/galleryTypes";
+import { tileShape, type GalleryItem } from "@/components/ui/galleryTypes";
 import { ShapeFrame } from "@/components/ui/ShapeFrame";
 import { GalleryTileContent } from "@/components/ui/GalleryTile";
 
@@ -25,14 +25,20 @@ export function GalleryDesktop({ heading, items, onOpen }: { heading: ReactNode;
     <div className="container-x pad-y relative z-10 hidden flex-col items-center lg:flex">
       {heading}
       <ul
-        className={`reveal mt-[clamp(1rem,3vh,2rem)] grid w-full gap-[clamp(0.75rem,1.6vw,1.25rem)] ${
-          rows === 2 ? "h-[clamp(280px,calc(100svh-var(--hh)-var(--div-h)-clamp(220px,32vh,320px)),600px)]" : "h-[clamp(220px,calc(100svh-var(--hh)-clamp(260px,40vh,380px)),440px)]"
-        }`}
-        style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`, maxWidth: rows === 2 ? 1120 : Math.min(1120, cols * 340) }}
+        className="reveal mt-[clamp(1rem,3vh,2rem)] flex w-[var(--w)] flex-wrap justify-center gap-[var(--g)]"
+        style={
+          {
+            // Плитка 4:3 (как сами фото): самая большая, при которой все ряды помещаются в экран.
+            "--g": "clamp(0.75rem, 1.6vw, 1.25rem)",
+            "--w": "min(92vw, 1480px)",
+            "--h": "max(280px, calc(100svh - var(--hh) - var(--div-h) - clamp(220px, 32vh, 320px)))",
+            "--tile": `min(calc((var(--w) - ${cols - 1} * var(--g)) / ${cols} - 1px), calc((var(--h) - ${rows - 1} * var(--g)) / ${rows} * 4 / 3), 520px)`,
+          } as CSSProperties
+        }
         aria-label={t.gallery.title}
       >
         {visible.map((item, i) => (
-          <li key={start + i} className="min-h-0">
+          <li key={start + i} className="aspect-[4/3] w-[var(--tile)]">
             <button
               type="button"
               onClick={() => onOpen(start + i)}
@@ -40,7 +46,7 @@ export function GalleryDesktop({ heading, items, onOpen }: { heading: ReactNode;
               className="lift group block size-full rounded-[28px]"
               style={{ rotate: ROT[i % ROT.length] }}
             >
-              <ShapeFrame shape={tileShapes[(start + i) % tileShapes.length]} className="size-full">
+              <ShapeFrame shape={tileShape(item, start + i)} className="size-full">
                 <span className="block size-full transition-transform duration-500 group-hover:scale-[1.05]">
                   <GalleryTileContent item={item} index={start + i} />
                 </span>

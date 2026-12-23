@@ -288,6 +288,16 @@ body {
   .shape-blob3 {
     border-radius: 55% 45% 38% 62% / 42% 58% 42% 58%;
   }
+  /* Мягкие асимметричные рамки для горизонтальных фото: углы кадра почти не срезаются */
+  .shape-soft1 {
+    border-radius: 26% 12% 22% 14% / 34% 16% 30% 18%;
+  }
+  .shape-soft2 {
+    border-radius: 12% 25% 14% 22% / 16% 32% 18% 30%;
+  }
+  .shape-soft3 {
+    border-radius: 20% 14% 26% 10% / 28% 18% 34% 14%;
+  }
   .shape-oval {
     border-radius: 50%;
   }

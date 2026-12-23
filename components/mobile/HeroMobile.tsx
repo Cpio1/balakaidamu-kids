@@ -21,7 +21,7 @@ export function HeroMobile({ photo }: { photo: string | null }) {
         <Cloud paper className="anim-drift absolute right-[2%] top-[6%] w-[20%]" style={{ ["--drift" as string]: "-10px", ["--dur" as string]: "26s" }} />
         {photo ? (
           <>
-            <ShapeFrame shape="cloud" border={4} className="absolute inset-y-0 left-1/2 aspect-[5/4] -translate-x-[40%]">
+            <ShapeFrame shape="soft1" border={4} className="absolute inset-y-0 left-1/2 aspect-[4/3] -translate-x-[40%]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={asset(photo)} alt={t.hero.photoAlt} className="size-full object-cover" fetchPriority="high" />
             </ShapeFrame>
