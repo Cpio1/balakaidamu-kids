@@ -373,6 +373,17 @@ body {
   }
 }
 
+/* Смена вкладок в разделе «Ата-аналарға» */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.panel-in {
+  animation: panel-in 0.26s ease-out;
+}
+
 .anim-bob {
   animation: bob var(--dur, 6s) ease-in-out infinite;
   animation-delay: var(--delay, 0s);

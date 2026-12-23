@@ -30,7 +30,7 @@ export function Clubs() {
       </div>
       <ClubsDesktop heading={heading} />
       <ClubsMobile heading={heading} />
-      <SectionDivider variant="arc" color="#efeafd" back="#ffd9e5" backOpacity={0.6} />
+      <SectionDivider variant="arc" color="#e6f7ee" back="#ffd9e5" backOpacity={0.6} />
     </section>
   );
 }

@@ -27,7 +27,7 @@ export function DocumentsDesktop() {
           <Sparkle className="anim-twinkle absolute right-[4%] top-[2%] w-[7%]" />
         </div>
         <div className="flex flex-col items-start">
-          <SectionHeading stop={t.stop(6)} icon="folder" title={t.documents.title} accent="#54B9F2" />
+          <SectionHeading stop={t.stop(7)} icon="folder" title={t.documents.title} accent="#54B9F2" />
           <p className="t-body mt-[clamp(0.6rem,2vh,1.1rem)] max-w-[30rem] text-ink/85">{t.documents.text}</p>
           <div className="mt-[clamp(1rem,3vh,1.75rem)]">
             <DocumentsButton />

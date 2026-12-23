@@ -12,7 +12,7 @@ export function ContactsDesktop() {
   return (
     <div className="container-x pad-y relative z-10 hidden grid-cols-[1.1fr_0.9fr] items-center gap-[clamp(2rem,4vw,4rem)] pb-[clamp(1rem,5vh,5rem)] lg:grid">
       <div>
-        <SectionHeading stop={t.stop(7)} icon="flag" title={t.contacts.title} subtitle={t.contacts.subtitle} subtitleClass="text-[#e0861c]" accent="#FF8A7A" />
+        <SectionHeading stop={t.stop(8)} icon="flag" title={t.contacts.title} subtitle={t.contacts.subtitle} subtitleClass="text-[#e0861c]" accent="#FF8A7A" />
         <div className="reveal relative mt-[clamp(1rem,3vh,1.75rem)] max-w-[560px]">
         <span aria-hidden="true" className="absolute inset-0 bg-[#FF8A7A]/30" style={{ borderRadius: "44px 120px 44px 90px / 44px 80px 44px 70px", transform: "rotate(-2deg) translate(10px, 10px)" }} />
         <div className="relative bg-white/92 p-[clamp(1.1rem,3vh,1.75rem)] shadow-[var(--shadow-pop)]" style={{ borderRadius: "44px 120px 44px 90px / 44px 80px 44px 70px" }}>

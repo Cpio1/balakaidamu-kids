@@ -7,7 +7,7 @@ import { SectionDivider } from "@/components/decor/Dividers";
 import { ContactsDesktop } from "@/components/desktop/ContactsDesktop";
 import { ContactsMobile } from "@/components/mobile/ContactsMobile";
 
-/** Остановка 7 — финиш путешествия. */
+/** Остановка 8 — финиш путешествия. */
 export function Contacts() {
   const { t } = useLang();
   return (

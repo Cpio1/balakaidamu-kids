@@ -11,7 +11,7 @@ export function DocumentsMobile() {
     <div className="container-x relative z-10 flex flex-col items-center py-[clamp(1rem,3.5svh,2.25rem)] lg:hidden">
       <div className="reveal relative flex w-full max-w-[440px] flex-col items-center bg-white/85 px-4 pb-6 pt-5 text-center shadow-[var(--shadow-pop)]" style={{ borderRadius: "56px 26px 56px 26px" }}>
         <span aria-hidden="true" className="absolute inset-2 border-2 border-dashed border-sky/30" style={{ borderRadius: "48px 20px 48px 20px" }} />
-        <SectionHeading stop={t.stop(6)} icon="folder" title={t.documents.title} align="center" accent="#54B9F2" />
+        <SectionHeading stop={t.stop(7)} icon="folder" title={t.documents.title} align="center" accent="#54B9F2" />
         <div aria-hidden="true" className="relative my-3 h-[clamp(96px,17svh,150px)] w-[clamp(130px,44vw,200px)]">
           <span className="shape-blob2 absolute inset-x-[4%] inset-y-[6%] bg-[#e5f5ff]" />
           <Illo name="page" className="anim-bob absolute left-[8%] top-0 w-[38%] -rotate-12" />

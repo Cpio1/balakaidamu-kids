@@ -6,6 +6,7 @@ export const navMeta: Record<SectionId, { icon: string; tint: string }> = {
   groups: { icon: "balloon", tint: "#E5F5FF" },
   nutrition: { icon: "apple", tint: "#E3F5EA" },
   clubs: { icon: "ballet-shoes", tint: "#FDE7EF" },
+  parents: { icon: "backpack", tint: "#E3F5EA" },
   gallery: { icon: "camera", tint: "#EFEAFD" },
   documents: { icon: "folder", tint: "#FFF3D8" },
   contacts: { icon: "pin", tint: "#E5F5FF" },

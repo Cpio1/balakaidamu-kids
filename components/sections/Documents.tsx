@@ -8,7 +8,7 @@ import { Illo } from "@/components/decor/Illo";
 import { DocumentsDesktop } from "@/components/desktop/DocumentsDesktop";
 import { DocumentsMobile } from "@/components/mobile/DocumentsMobile";
 
-/** Остановка 6 — «Құжаттар». */
+/** Остановка 7 — «Құжаттар». */
 export function Documents() {
   const { t } = useLang();
   return (

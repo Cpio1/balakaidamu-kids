@@ -14,7 +14,7 @@ import { placeholderStyles, type GalleryItem } from "@/components/ui/galleryType
 import { GalleryDesktop } from "@/components/desktop/GalleryDesktop";
 import { GalleryMobile } from "@/components/mobile/GalleryMobile";
 
-/** Остановка 5 — «Біздің галерея». */
+/** Остановка 6 — «Біздің галерея». */
 export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
   const { t } = useLang();
   const [open, setOpen] = useState<number | null>(null);
@@ -27,7 +27,7 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
     [photos],
   );
 
-  const heading = <SectionHeading stop={t.stop(5)} icon="camera" title={t.gallery.title} subtitle={t.gallery.subtitle} align="center" subtitleClass="text-[#7a62d6]" accent="#b9a6f2" />;
+  const heading = <SectionHeading stop={t.stop(6)} icon="camera" title={t.gallery.title} subtitle={t.gallery.subtitle} align="center" subtitleClass="text-[#7a62d6]" accent="#b9a6f2" />;
 
   return (
     <section id="gallery" aria-label={t.gallery.title} className="screen bg-[linear-gradient(180deg,#efeafd_0%,#f6f0ff_45%,#eaf5ff_100%)]">

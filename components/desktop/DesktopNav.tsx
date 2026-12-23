@@ -15,7 +15,7 @@ export function DesktopNav({ active }: { active: string }) {
               <a
                 href={`#${item.id}`}
                 aria-current={isActive ? "location" : undefined}
-                className={`relative block whitespace-nowrap rounded-full px-2 py-2 text-[0.9rem] font-extrabold transition-colors duration-200 xl:px-2.5 xl:text-[0.95rem] 2xl:px-3.5 2xl:text-[1rem] ${
+                className={`relative block whitespace-nowrap rounded-full px-1 py-2 text-[0.84rem] font-extrabold transition-colors duration-200 min-[1140px]:px-2 min-[1140px]:text-[0.9rem] min-[1360px]:px-2.5 min-[1360px]:text-[0.95rem] 2xl:px-3.5 2xl:text-[1rem] ${
                   isActive ? "bg-sun/70 text-ink" : "text-ink-soft hover:bg-sky-light hover:text-ink"
                 }`}
               >

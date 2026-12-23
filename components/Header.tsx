@@ -35,7 +35,7 @@ export function Header() {
     <>
       <header className="fixed inset-x-0 top-0 z-50 h-[var(--hh)] px-2 pt-1.5 lg:px-4 lg:pt-2">
         <div
-          className={`mx-auto flex h-[calc(var(--hh)-12px)] max-w-[1320px] items-center justify-between gap-2 rounded-[22px] bg-white/92 pl-2 pr-1.5 backdrop-blur-md transition-shadow duration-300 lg:h-[calc(var(--hh)-16px)] lg:gap-3 lg:rounded-[26px] lg:pl-3 lg:pr-2 ${
+          className={`mx-auto flex h-[calc(var(--hh)-12px)] max-w-[1320px] 2xl:max-w-[1440px] items-center justify-between gap-2 rounded-[22px] bg-white/92 pl-2 pr-1.5 backdrop-blur-md transition-shadow duration-300 lg:h-[calc(var(--hh)-16px)] lg:gap-3 lg:rounded-[26px] lg:pl-3 lg:pr-2 ${
             scrolled || open ? "shadow-[0_10px_30px_-14px_rgb(37_68_95/0.45)]" : "shadow-[0_6px_20px_-14px_rgb(37_68_95/0.35)]"
           }`}
         >

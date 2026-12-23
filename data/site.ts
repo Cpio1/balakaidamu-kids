@@ -47,6 +47,7 @@ export const sectionIds = [
   "groups",
   "nutrition",
   "clubs",
+  "parents",
   "gallery",
   "documents",
   "contacts",
